@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пакет услуг «Хайп» для блогеров — Perfluence × Сбер</title>
+    <meta
+      name="description"
+      content="«Хайп» — пакет услуг для блогеров от Perfluence (ДЗО Сбера): выплаты сегодня, легализация дохода, экосистема и рост."
+    />
+    <script async src="https://tally.so/widgets/embed.js"></script>
+    <style>
+      :root {
+        --bg-dark: #1f4e79;
+        --bg: #ffffff;
+        --text: #0b1a2a;
+        --muted: rgba(11, 26, 42, 0.72);
+        --line: rgba(11, 26, 42, 0.12);
+        --green: #1e8449;
+        --green-2: #24a35a;
+        --shadow: 0 18px 40px rgba(10, 20, 30, 0.12);
+        --radius: 18px;
+        --container: 1100px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .section-title {
+        font-size: clamp(22px, 2.4vw, 32px);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin: 0 0 14px;
+      }
+
+      .section-lead {
+        margin: 0 0 26px;
+        color: var(--muted);
+        max-width: 70ch;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid.cols-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+        padding: 18px 18px 16px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+      }
+
+      .card .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(11, 26, 42, 0.64);
+        margin: 0 0 10px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(30, 132, 73, 0.12);
+        color: var(--green);
+        border: 1px solid rgba(30, 132, 73, 0.25);
+        font-weight: 700;
+        flex: 0 0 auto;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0)),
+          var(--bg-dark);
+        color: #fff;
+        padding: 86px 0 66px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -120px -140px auto auto;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle at 30% 30%, rgba(30, 132, 73, 0.35), transparent 62%);
+        filter: blur(2px);
+        pointer-events: none;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto auto -180px -140px;
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.16), transparent 65%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 28px;
+        align-items: start;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        margin: 0 0 14px;
+        font-size: clamp(30px, 4vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      .hero .sub {
+        margin: 0 0 22px;
+        font-size: clamp(16px, 1.8vw, 20px);
+        line-height: 1.4;
+        color: rgba(255, 255, 255, 0.88);
+        max-width: 60ch;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 16px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn.primary {
+        background: linear-gradient(180deg, var(--green-2), var(--green));
+        color: #fff;
+        box-shadow: 0 14px 28px rgba(30, 132, 73, 0.28);
+      }
+
+      .btn.primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 36px rgba(30, 132, 73, 0.34);
+      }
+
+      .btn.primary:active {
+        transform: translateY(0);
+      }
+
+      .hero-mini {
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 18px;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.18);
+      }
+
+      .hero-mini .label {
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0 0 10px;
+        font-weight: 650;
+      }
+
+      .hero-mini ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .hero-mini li {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        margin-top: 5px;
+        border-radius: 999px;
+        background: rgba(30, 132, 73, 0.95);
+        box-shadow: 0 0 0 5px rgba(30, 132, 73, 0.15);
+      }
+
+      /* PAIN -> SOLUTION */
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .col-title {
+        margin: 0 0 14px;
+        font-size: 14px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(11, 26, 42, 0.62);
+      }
+
+      .pair-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+        display: grid;
+        gap: 10px;
+      }
+
+      .pair-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pair-top h3 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+      }
+
+      .pill {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(11, 26, 42, 0.04);
+        color: rgba(11, 26, 42, 0.7);
+        white-space: nowrap;
+      }
+
+      .pill.ok {
+        background: rgba(30, 132, 73, 0.1);
+        color: var(--green);
+        border-color: rgba(30, 132, 73, 0.25);
+      }
+
+      .pair-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* FIGURES */
+      .figures {
+        background: #fff;
+      }
+
+      .figure {
+        padding: 18px;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(31, 78, 121, 0.035), rgba(31, 78, 121, 0)),
+          #fff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+      }
+
+      .figure .num {
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        font-size: clamp(22px, 2.4vw, 30px);
+        margin: 0 0 6px;
+      }
+
+      .figure .desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* FORM */
+      .form-wrap {
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) + 4px);
+        background: #fff;
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 650;
+        color: rgba(11, 26, 42, 0.78);
+      }
+
+      input,
+      select {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgba(11, 26, 42, 0.18);
+        padding: 12px 12px;
+        font: inherit;
+        color: var(--text);
+        background: #fff;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input::placeholder {
+        color: rgba(11, 26, 42, 0.45);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: rgba(30, 132, 73, 0.55);
+        box-shadow: 0 0 0 4px rgba(30, 132, 73, 0.15);
+      }
+
+      .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-top: 6px;
+      }
+
+      .fineprint {
+        margin: 0;
+        color: rgba(11, 26, 42, 0.62);
+        font-size: 12px;
+        max-width: 70ch;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--bg-dark);
+        color: rgba(255, 255, 255, 0.9);
+        padding: 26px 0;
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-row small {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .grid.cols-5 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 72px 0 54px;
+        }
+
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .section {
+          padding: 52px 0;
+        }
+
+        .container {
+          width: min(var(--container), calc(100% - 28px));
+        }
+
+        .grid.cols-5 {
+          grid-template-columns: 1fr;
+        }
+
+        .fields {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-mini {
+          padding: 16px;
+        }
+
+        .card,
+        .pair-card,
+        .figure,
+        .form-wrap {
+          border-radius: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. HERO -->
+    <header class="hero" aria-label="Пакет услуг «Хайп» для блогеров">
+      <div class="container hero-grid">
+        <div>
+          <h1>Первый банковский продукт, который относится к&nbsp;блогеру как к&nbsp;бизнесу</h1>
+          <p class="sub">
+            Пакет услуг «Хайп» — совместный продукт <strong>Perfluence</strong> и <strong>Сбера</strong>:
+            выплаты, легализация дохода и инструменты роста — в одном месте.
+          </p>
+          <div class="cta-row">
+            <button data-tally-open="xXNQrd" data-tally-emoji-text="👋" data-tally-emoji-animation="wave" style="background:#1E8449; color:white; padding:16px 32px; font-size:18px; border:none; border-radius:8px; cursor:pointer;">Получить доступ первым</button>
+          </div>
+        </div>
+
+        <aside class="hero-mini" aria-label="Коротко о пакете">
+          <p class="label">Что внутри</p>
+          <ul>
+            <li><span class="dot" aria-hidden="true"></span><span>Выплаты «сегодня», а не через месяцы</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Легальный доход: СМЗ/ИП + автомаркировка</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Экосистема: счёт, кэшбэк, кредит</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Рост: школа + AI-аналитика + продвижение</span></li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. БОЛИ -->
+      <section class="section" aria-label="Боли блогеров">
+        <div class="container">
+          <h2 class="section-title">Боли, которые тормозят блогера</h2>
+          <p class="section-lead">Сегодня блогеру часто приходится собирать «бизнес» из разрозненных решений — и терять деньги и темп.</p>
+
+          <div class="grid cols-5">
+            <article class="card">
+              <p class="kicker"><span class="badge">1</span> Боль</p>
+              <h3>Деньги через 60 дней</h3>
+              <p>Кэшфлоу нестабилен: проект сделан, а выплаты — «когда-нибудь потом».</p>
+            </article>
+            <article class="card">
+              <p class="kicker"><span class="badge">2</span> Боль</p>
+              <h3>Серая зона налогов</h3>
+              <p>Сложно оформить доход правильно: маркировка, договоры, отчётность.</p>
+            </article>
+            <article class="card">
+              <p class="kicker"><span class="badge">3</span> Боль</p>
+              <h3>Доход только со своего блога</h3>
+              <p>Монетизация ограничена: если нет рекламы — нет роста дохода.</p>
+            </article>
+            <article class="card">
+              <p class="kicker"><span class="badge">4</span> Боль</p>
+              <h3>Нет банка «за спиной»</h3>
+              <p>Не хватает финансовых инструментов и поддержки, как у бизнеса.</p>
+            </article>
+            <article class="card">
+              <p class="kicker"><span class="badge">5</span> Боль</p>
+              <h3>Непонятно как расти</h3>
+              <p>Нет прозрачной аналитики и понятного пути к стабильному росту.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. РЕШЕНИЯ -->
+      <section class="section" aria-label="Решения пакета Хайп">
+        <div class="container">
+          <h2 class="section-title">Решения «Хайпа» — напротив каждой боли</h2>
+          <p class="section-lead">Мы собрали в одном продукте то, что нужно блогеру, чтобы работать как бизнес: деньги, легальность и рост.</p>
+
+          <div class="split">
+            <div>
+              <p class="col-title">Боли</p>
+
+              <div class="grid" style="gap: 12px">
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Деньги через 60 дней</h3>
+                    <span class="pill">Проблема</span>
+                  </div>
+                  <p>Задержка выплат ломает планы: команду, контент и закупки.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Серая зона налогов</h3>
+                    <span class="pill">Проблема</span>
+                  </div>
+                  <p>Оформление дохода и маркировка рекламы — боль и риск.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Доход только со своего блога</h3>
+                    <span class="pill">Проблема</span>
+                  </div>
+                  <p>Заработок упирается в объём прямой рекламы на своей площадке.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Нет банка «за спиной»</h3>
+                    <span class="pill">Проблема</span>
+                  </div>
+                  <p>Нет экосистемы: счёт, кэшбэк, кредитные инструменты — отдельно.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Непонятно как расти</h3>
+                    <span class="pill">Проблема</span>
+                  </div>
+                  <p>Рост случайный: без обучения, данных и системного продвижения.</p>
+                </article>
+              </div>
+            </div>
+
+            <div>
+              <p class="col-title">Решения</p>
+
+              <div class="grid" style="gap: 12px">
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Выплата сегодня через Сбер</h3>
+                    <span class="pill ok">Решение</span>
+                  </div>
+                  <p>Получай деньги быстрее — без ожидания 30–60 дней.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>СМЗ/ИП + автомаркировка за 1 клик</h3>
+                    <span class="pill ok">Решение</span>
+                  </div>
+                  <p>Легализация дохода и маркировка — максимально просто и прозрачно.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Биржа — зарабатывай на блогах других</h3>
+                    <span class="pill ok">Решение</span>
+                  </div>
+                  <p>Диверсифицируй доход: подключайся к кампаниям и зарабатывай шире.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Счёт, кэшбэк, кредит — экосистема</h3>
+                    <span class="pill ok">Решение</span>
+                  </div>
+                  <p>Финансовые продукты «как у бизнеса» — под задачи блогера.</p>
+                </article>
+
+                <article class="pair-card">
+                  <div class="pair-top">
+                    <h3>Школа + AI-аналитика + биржа продвижения</h3>
+                    <span class="pill ok">Решение</span>
+                  </div>
+                  <p>Учись, измеряй, усиливай продвижение — и расти системно.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ЦИФРЫ -->
+      <section class="section figures" aria-label="Цифры рынка и платформы">
+        <div class="container">
+          <h2 class="section-title">Цифры</h2>
+          <p class="section-lead">Рынок большой — но финансовая инфраструктура для блогера пока отстаёт.</p>
+
+          <div class="grid cols-5">
+            <div class="figure">
+              <p class="num">2,5 млн</p>
+              <p class="desc">блогеров на рынке РФ</p>
+            </div>
+            <div class="figure">
+              <p class="num">60 млрд ₽</p>
+              <p class="desc">объём рынка</p>
+            </div>
+            <div class="figure">
+              <p class="num">516 000</p>
+              <p class="desc">блогеров на Perfluence</p>
+            </div>
+            <div class="figure">
+              <p class="num">30–60 дней</p>
+              <p class="desc">задержка выплат сейчас</p>
+            </div>
+            <div class="figure">
+              <p class="num">1 пакет</p>
+              <p class="desc">чтобы работать как бизнес</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ФОРМА -->
+      <section class="section" aria-label="Форма раннего доступа">
+        <div class="container">
+          <h2 class="section-title" id="early-access">Получи доступ первым</h2>
+          <p class="section-lead">Оставь заявку — мы свяжемся и дадим ранний доступ к пакету услуг «Хайп».</p>
+
+          <div class="form-wrap">
+            <button data-tally-open="xXNQrd" data-tally-emoji-text="👋" data-tally-emoji-animation="wave" style="background:#1E8449; color:white; padding:16px 32px; font-size:18px; border:none; border-radius:8px; cursor:pointer;">Получить доступ первым</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. ФУТЕР -->
+    <footer aria-label="Подвал">
+      <div class="container footer-row">
+        <small>Perfluence (ДЗО Сбера) · 2026</small>
+      </div>
+    </footer>
+  </body>
+</html>
+
